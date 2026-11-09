@@ -1,0 +1,7 @@
+mean clean MSE over the last 3 evaluations (steps 48000, 54000, 60000), 3 seeds, from results/runs/*.json
+sgd drift 0 0.1184 sd 0.0639
+adam drift 0 0.0553 sd 0.0076
+idbd drift 0 0.0803 sd 0.0312
+sgd drift 1 0.0984 sd 0.0255
+adam drift 1 0.0516 sd 0.0061
+idbd drift 1 0.0764 sd 0.014

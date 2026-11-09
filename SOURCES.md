@@ -1,0 +1,15 @@
+# Sources
+
+Checked 2026-11-09. "Listed" means found through a web search and then read on the page named.
+
+| Source | Used for | How verified |
+|---|---|---|
+| Oak Lab post, "Learning from experience instead of curated datasets", 13 July 2026, https://oaklab.ai/posts/learning-from-experience-instead-of-curated-datasets.html | The whole NoisyMNIST setup (64x64 input, 28x28 centre digit on 10% of samples, Bernoulli 0.01 noise, targets +1/-1/0, Gaussian target noise variance 5, 10,000 ReLU units, input weights uniform in (-0.0001, 0.0001), zero output weights, 0.0002 drawing threshold), the linear problem of Figures 1-5. | Read the page directly. The page gives no learning rates, sample counts, NetworkIDBD equations or code. |
+| Sutton (1992), "Adapting bias by gradient descent: an incremental version of delta-bar-delta", http://www.incompleteideas.net/papers/sutton-92a.pdf | IDBD itself, and the fact that it was tested on drifting (tracking) targets. Cited in the post. | Listed on Sutton's publications page. Not re-derived here; the code uses the Autostep-style form below. |
+| Mahmood, Sutton, Degris, Pilarski (2012) Autostep, and Mahmood MSc thesis 2010 (meta-normalised IDBD), http://www.incompleteideas.net/papers/Mahmood-MSc-2010.pdf | The normalisation of the meta-update and the effective-step rescaling used in `meta_update` and `MetaIDBD`. | The thesis text containing "Meta-Normalized IDBD" was read. The Autostep paper itself was not opened; the effective-step rule follows the description in the TIDBD paper (arXiv 1903.03252). |
+| Degris, Javed, Sharifnassab, Liu, Sutton (2024), "Step-size Optimization for Continual Learning", https://arxiv.org/abs/2401.17401 | Background: IDBD vs RMSProp and Adam on tracking problems. Not implemented here. | Abstract read on arxiv.org. |
+| Sharifnassab, Freeman, Du, Aminmansour, Sutton, "Meta-descent normalization in continual learning" (listed "In Prep" on https://www.openmindresearch.org/research) | A paper on the same topic; the PDF Prof. Sutton shared (`Meta_descent_Normalization_in_Continual_Learning.pdf`) is not part of this repo. | No public copy found: not on openmindresearch.org, not on incompleteideas.net, not on arXiv (API title search). The code here does not implement it. |
+| CarsonBurke/NetworkIDBD, https://github.com/CarsonBurke/NetworkIDBD (updated 2026-08-22) | Prior art only: another person's reproduction of the same post. Not used, not copied, not run. Its README says Oak has not published NetworkIDBD equations and that its own candidates "do not reproduce the strongly center-selective credit assignment shown by Oak". | Only a search-result summary of its README was seen; the repo was not opened. |
+| MNIST (mnist.npz from the Keras mirror https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz) | Digits. Training stream from the train split, held-out stream from the test split. Raw file is not committed. | Downloaded by `nmnist.data`; its sha256 is saved in `results/data_sha256.txt`. |
+
+The openmindresearch.org and incompleteideas.net listings and the arXiv API were checked with plain HTTP requests.
