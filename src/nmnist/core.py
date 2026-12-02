@@ -156,7 +156,7 @@ def meta_update(beta, h, nu, g, j2, theta, tau):
 class MetaIDBD:
     """Per-weight step sizes alpha = exp(beta) learned by meta-descent on the squared error, for both
     layers, using the diagonal Gauss-Newton term in place of x^2 (nonlinear extension). Sparse: only
-    weights whose input is active this step change (ponytail: the step-size rescaling M below is
+    weights whose input is active this step change (the step-size rescaling M below is
     applied to active weights only, not to all weights as in the original Autostep)."""
 
     def __init__(self, net, alpha0, theta, tau=10_000.0):
